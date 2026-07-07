@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ | TIMEHOUSE</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <style>
+        /* CSS để giao diện đồng bộ và đẹp hơn */
+        .contact-section { padding: 40px 20px; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 40px; color: #333; font-size: 28px; }
+        
+        .contact-content { display: flex; gap: 40px; margin-bottom: 50px; }
+        .contact-info, .contact-form { flex: 1; }
+        
+        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 25px; }
+        .info-icon { font-size: 24px; background: #fdf0e6; padding: 10px; border-radius: 50%; }
+        .info-text h3 { margin: 0 0 5px; font-size: 18px; color: #ff6600; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; outline: none; }
+        .submit-btn { background: #333; color: #fff; padding: 12px 30px; border: none; cursor: pointer; width: 100%; border-radius: 4px; transition: 0.3s; }
+        .submit-btn:hover { background: #ff6600; }
+
+        .store-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .store { background: #fff; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+
+        /* CSS dành riêng cho Bản đồ */
+        .map-wrapper { margin-top: 50px; }
+        .map-container { 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            border: 1px solid #ddd;
+            line-height: 0; /* Khử khoảng trắng thừa dưới iframe */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-header">
+            <a href="index.php" class="logo">TIMEHOUSE</a>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm kiếm đồng hồ...">
+                <button onclick="handleSearch()" style="border:none; background:none; cursor:pointer;">🔍</button>
+            </div>
+            <div class="header-actions" style="display: flex; align-items: center; gap: 15px;">
+                <a href="giohang.php" style="text-decoration: none; color: #333;">Giỏ hàng (<b id="cart-count" style="color: #ff6600;">0</b>)</a>
+                <div id="user-links">
+                    <a href="dangnhap.php">Đăng nhập</a> | <a href="dangky.php">Đăng ký</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <a href="index.php">TRANG CHỦ</a>
+            <a href="sanpham.php">SẢN PHẨM</a>
+            <a href="thuonghieu.php">THƯƠNG HIỆU</a>
+            <a href="gioithieu.html">GIỚI THIỆU</a>
+            <a href="lienhe.html">LIÊN HỆ</a>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <h2 class="section-title">LIÊN HỆ VỚI CHÚNG TÔI</h2>
+        
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>THÔNG TIN CHI TIẾT</h3>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Địa chỉ trụ sở</h3>
+                        <p>70 Đ. Tô Ký, Tân Chánh Hiệp, Quận 12, TP.HCM</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h3>Điện thoại</h3>
+                        <p>0825983366</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-text">
+                        <h3>Email</h3>
+                        <p>2251150078@ut.edu.vn</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>GỬI TIN NHẮN CHO CHÚNG TÔI</h3>
+                <form>
+                    <div class="form-group"><input type="text" placeholder="Họ và tên *" class="form-control" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email *" class="form-control" required></div>
+                    <div class="form-group"><textarea placeholder="Nội dung tin nhắn *" class="form-control" rows="5" required></textarea></div>
+                    <button type="submit" class="submit-btn">GỬI TIN NHẮN</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="stores">
+            <h3 class="section-title">HỆ THỐNG CỬA HÀNG</h3>
+            <div class="store-list">
+                <div class="store">
+                    <h3>TimeHouse Quận 1</h3>
+                    <p>📍 45 Lê Lợi, Quận 1, TP.HCM</p>
+                    <p>📞 0825983366</p>
+                </div>
+                <div class="store">
+                    <h3>TimeHouse Quận Gò Vấp</h3>
+                    <p>📍 123 Quang Trung, Quận Gò Vấp, TP.HCM</p>
+                    <p>📞 0825983366</p>
+                </div>
+                <div class="store">
+                    <h3>TimeHouse Cơ sở UTH</h3>
+                    <p>📍 70 Đ. Tô Ký, Quận 12, TP.HCM</p>
+                    <p>📞 0825983366</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <h3 class="section-title">VỊ TRÍ TRÊN BẢN ĐỒ</h3>
+            <div class="map-container">
+    <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.455226329243!2d106.62712537480614!3d10.852939089300551!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529de09149791%3A0x867018f6734e5659!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBHaWFvIHRow7RuZyB24bqtbiB04bqjaSBUUC5IQ00gLSBDxqEgc-G7nyAz!5e0!3m2!1svi!2s!4v1713500000000!5m2!1svi!2s" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <ul>
+                    <li><a href="gioithieu.html">Giới thiệu</a></li>
+                    <li><a href="lienhe.html">Hệ thống cửa hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>THÔNG TIN LIÊN HỆ</h3>
+                <ul>
+                    <li>Địa chỉ: Nhóm 7 TMDT - UTH</li>
+                    <li>Hotline: 1900 000</li>
+                    <li>Email: 2251150078@ut.edu.vn</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js?v=<?php echo time(); ?>"></script>
+</body>
+</html>
